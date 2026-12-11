@@ -6,7 +6,8 @@ const forecast = document.querySelector('#forecast');
 
 // ^=============== APP VARIABLES ===============
 // weather API
-const APIKey = '0504276985d1463eaa6155223233112';
+const APIKey = window.WEATHER_API_KEY || '';
+if (!APIKey) console.warn('WeatherAPI key missing: create assets/js/config.js from config.example.js');
 const baseURL = 'https://api.weatherapi.com/v1/forecast.json';
 
 let searchLocation = '';
